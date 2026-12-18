@@ -34,6 +34,8 @@ export function usePlayer() {
   const [now, setNow] = useState(() => Date.now());
   const position = locate(steps, elapsed(clock, now));
   const paused = clock.pausedAt !== undefined;
+  const pausedNow = useRef(paused);
+  pausedNow.current = paused;
 
   const done = useRef(new Set<number>(saved?.done));
   const skipped = useRef(new Set<number>(saved?.skipped));
@@ -44,6 +46,8 @@ export function usePlayer() {
 
   useEffect(() => {
     const timer = setInterval(() => {
+      // Nothing moves while paused, so there is nothing to redraw.
+      if (pausedNow.current) return;
       const at = Date.now();
       const left = seen.current;
       if (at - left > AWAY_MS) setClock((c) => pause(c, left));
@@ -94,7 +98,13 @@ export function usePlayer() {
         const next = upcoming(steps, position.index);
         const name = exercises.find((e) => e.id === next?.exerciseId)?.name;
         if (settings.voice && name) say(`Next: ${name}`);
+      } else if (cue === 'halfway') {
+        if (settings.coachVoice) say('Halfway');
       } else {
+        if (cue === 'work' && settings.coachVoice) {
+          const move = exercises.find((e) => e.id === steps[position.index].exerciseId);
+          if (move) setTimeout(() => say(move.cues[0]), 700);
+        }
         if (settings.beeps) beep[cue]();
         if (cue !== 'tick') vibrate(cue === 'switch_sides' ? [200, 100, 200] : 200);
       }

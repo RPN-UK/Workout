@@ -1,10 +1,35 @@
+import { create } from 'zustand';
+
 let context: AudioContext | undefined;
+let keepAlive: HTMLAudioElement | undefined;
+
+/** False when the phone has stopped our sound (silent switch, call, lock). The player shows a chip. */
+export const useSound = create<{ running: boolean }>(() => ({ running: true }));
+
+// A silent looping clip makes iPhones treat the page as media, so beeps ignore the ring/silent switch.
+const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+
+function keepPlaying() {
+  try {
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = 'playback';
+    keepAlive ??= Object.assign(new Audio(SILENCE), { loop: true });
+    void keepAlive.play().catch(() => {});
+  } catch {
+    // Not supported: beeps may follow the silent switch.
+  }
+}
 
 /** Phones only allow sound after a tap, so call this from the Go button. */
 export function unlockAudio() {
   try {
-    context ??= new AudioContext();
-    void context.resume();
+    if (!context) {
+      context = new AudioContext();
+      const sync = () => useSound.setState({ running: context!.state === 'running' });
+      context.onstatechange = sync;
+    }
+    keepPlaying();
+    void context.resume().then(() => useSound.setState({ running: context!.state === 'running' }));
     window.speechSynthesis?.speak(new SpeechSynthesisUtterance(''));
   } catch {
     // No audio on this device: the workout still runs.
@@ -43,7 +68,19 @@ export function say(text: string) {
   const speech = window.speechSynthesis;
   if (!speech) return;
   speech.cancel();
-  speech.speak(new SpeechSynthesisUtterance(text));
+  // Some phones drop speech started in the same moment as a cancel.
+  setTimeout(() => speech.speak(new SpeechSynthesisUtterance(text)), 60);
+}
+
+/** For the Settings buttons. */
+export function testBeep() {
+  unlockAudio();
+  setTimeout(() => beep.work(), 150);
+}
+
+export function testVoice() {
+  unlockAudio();
+  setTimeout(() => say('Next: Goblet squat'), 150);
 }
 
 export const hush = () => window.speechSynthesis?.cancel();

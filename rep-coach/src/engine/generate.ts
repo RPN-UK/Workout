@@ -1,10 +1,13 @@
-import { NEEDS_BENCH } from '../data/equipment';
+import { needsMore, seatFor } from '../data/equipment';
+import { avoided } from '../data/stresses';
+import { capSpine } from './spine';
 import { exercises } from '../data/exercises';
 import type { Exercise } from '../data/types';
 import { arrange } from './arrange';
 import { FINISHER_WORK, FORMATS, SUPERSET_B_OFFSET, estimateSeconds, sideSeconds } from './format';
 import { mixFor, type Mix } from './mix';
 import { pickMain, type Picked } from './pick';
+import { BALLISTIC, LOADED_HINGES, NOT_FOR_FINISHER } from './safety';
 import { seeded, shuffle } from './rng';
 import { toTimeline } from './timeline';
 import type { Length, Level, Options, Step, Tile, Timing } from './types';
@@ -92,27 +95,41 @@ export function generate(
   for (const id of options.recent ?? []) recent.set(id, (recent.get(id) ?? 0) + 1);
   const allowed = shuffle(exercises, rng)
     .filter((e) => !(options.lowImpact && e.highImpact))
-    .filter((e) => options.bench !== false || !NEEDS_BENCH.has(e.id))
+    .filter((e) => !needsMore(e.id, seatFor(options)))
+    .filter((e) => !avoided(e.id, options.avoid))
     // Still random, but never-done moves come first, then the longest ago.
     .sort((a, b) => (recent.get(a.id) ?? 0) - (recent.get(b.id) ?? 0));
 
   // Level 1 has too few conditioning moves, so its finisher may use level 2.
   const finisherLevel = Math.max(level, 2);
-  const finisher = allowed
-    // Beginners borrow level 2 moves, but never jumping ones.
+  const finisherPool = allowed
+    // Beginners borrow level 2 moves, but never jumping or ballistic ones.
     .filter((e) => e.area === 'full_body' && e.level <= finisherLevel && !(e.level > level && e.highImpact))
+    .filter((e) => !NOT_FOR_FINISHER.has(e.id) && !(level === 1 && BALLISTIC.has(e.id)))
     // Keep level 1 moves first, so beginners only borrow what they need.
     .sort((a, b) => (level === 1 ? a.level - b.level : 0))
     // One-sided moves take twice as long, so the finisher has at most one.
-    .filter((e, i, list) => !e.unilateral || list.findIndex((x) => x.unilateral) === i)
-    .slice(0, format.finisherMoves);
+    .filter((e, i, list) => !e.unilateral || list.findIndex((x) => x.unilateral) === i);
+  let finisher = finisherPool.slice(0, format.finisherMoves);
 
   const taken = new Set(finisher.map((e) => e.id));
   const pool = allowed.filter((e) => e.level <= level && !taken.has(e.id));
   const spent =
     finisher.filter((e) => e.unilateral).length * (2 * sideSeconds(length, timing) - FINISHER_WORK);
 
-  const plan = choosePlan(mixFor([focus].flat()), length, timing, pool, spent);
+  const chosen = choosePlan(mixFor([focus].flat()), length, timing, pool, spent);
+  const plan = { ...chosen, picked: capSpine(chosen.picked, pool) };
+  // After two or more loaded hinges, a fast hip-snap finisher is the classic lower-back strain.
+  const main = new Set([...plan.picked.core, ...plan.picked.others.flat()].map((e) => e.id));
+  if ([...main].filter((id) => LOADED_HINGES.has(id)).length >= 2) {
+    const used = new Set([...main, ...finisher.map((e) => e.id)]);
+    finisher = finisher.map((move) => {
+      if (!BALLISTIC.has(move.id)) return move;
+      const swap = finisherPool.find((c) => !BALLISTIC.has(c.id) && !used.has(c.id) && (!c.unilateral || move.unilateral));
+      if (swap) used.add(swap.id);
+      return swap ?? move;
+    });
+  }
   const blocks = arrange(plan.picked, format, plan.blocks);
   // Extra rounds go on the earliest blocks, which hold the heavy moves.
   const rounds = blocks.map((_, i) => timing.rounds + (i < plan.extraRounds ? 1 : 0));

@@ -1,4 +1,5 @@
-import { NEEDS_BENCH } from '../data/equipment';
+import { avoided } from '../data/stresses';
+import { needsMore, seatFor } from '../data/equipment';
 import { exercises } from '../data/exercises';
 import type { Exercise } from '../data/types';
 import { toBlocks } from './summary';
@@ -32,7 +33,8 @@ export function swapOptions(steps: Step[], id: string, level: Level, options: Op
       e.level <= maxLevel &&
       !(early && e.level === 3) &&
       !(options.lowImpact && e.highImpact) &&
-      !(options.bench === false && NEEDS_BENCH.has(e.id)),
+      !needsMore(e.id, seatFor(options)) &&
+      !avoided(e.id, options.avoid),
   );
   // Closest first: the same movement pattern as the move being replaced.
   return allowed.sort((a, b) => Number(b.pattern === current.pattern) - Number(a.pattern === current.pattern));

@@ -5,7 +5,7 @@ import { repAt, targetReps } from '../data/reps';
 import { stepKg, suggestedKg, weightLabel } from '../db/weight';
 import { defaultTiming } from './format';
 import { generate } from './generate';
-import { applyRating } from './level';
+import { applyRating, ratingHint } from './level';
 import { summary, toBlocks, totalSeconds } from './summary';
 import { swapMove, swapOptions } from './swap';
 import type { Length, Tile } from './types';
@@ -38,12 +38,31 @@ describe('swap', () => {
 
 describe('ratings', () => {
   it('moves the level, then the work time at the limits, and undoes it first', () => {
-    expect(applyRating({ level: 2, workAdjust: 0 }, 'easy')).toEqual({ level: 3, workAdjust: 0 });
-    expect(applyRating({ level: 3, workAdjust: 0 }, 'easy')).toEqual({ level: 3, workAdjust: 5 });
-    expect(applyRating({ level: 3, workAdjust: 5 }, 'hard')).toEqual({ level: 3, workAdjust: 0 });
-    expect(applyRating({ level: 1, workAdjust: 0 }, 'hard')).toEqual({ level: 1, workAdjust: -5 });
-    expect(applyRating({ level: 1, workAdjust: -5 }, 'easy')).toEqual({ level: 1, workAdjust: 0 });
-    expect(applyRating({ level: 2, workAdjust: 0 }, 'right')).toEqual({ level: 2, workAdjust: 0 });
+    // One "too easy" changes nothing but the count; two in a row go up a level.
+    expect(applyRating({ level: 2, workAdjust: 0 }, 'easy')).toEqual({ level: 2, workAdjust: 0, easyRun: 1 });
+    expect(applyRating({ level: 2, workAdjust: 0, easyRun: 1 }, 'easy')).toEqual({ level: 3, workAdjust: 0, easyRun: 0 });
+    expect(applyRating({ level: 2, workAdjust: 0, easyRun: 1 }, 'right')).toEqual({ level: 2, workAdjust: 0, easyRun: 0 });
+    expect(applyRating({ level: 3, workAdjust: 0 }, 'easy')).toEqual({ level: 3, workAdjust: 5, easyRun: 0 });
+    expect(applyRating({ level: 3, workAdjust: 5 }, 'hard')).toEqual({ level: 3, workAdjust: 0, easyRun: 0 });
+    expect(applyRating({ level: 2, workAdjust: 0 }, 'hard')).toEqual({ level: 1, workAdjust: 0, easyRun: 0 });
+    expect(applyRating({ level: 1, workAdjust: 0 }, 'hard')).toEqual({ level: 1, workAdjust: -5, easyRun: 0 });
+    expect(applyRating({ level: 1, workAdjust: -5 }, 'easy')).toEqual({ level: 1, workAdjust: 0, easyRun: 0 });
+    expect(applyRating({ level: 2, workAdjust: 0 }, 'right')).toEqual({ level: 2, workAdjust: 0, easyRun: 0 });
+  });
+
+  it('never lets repeated ratings run away', () => {
+    let d: { level: 1 | 2 | 3; workAdjust: number; easyRun?: number } = { level: 3, workAdjust: 0 };
+    for (let i = 0; i < 40; i++) d = applyRating(d, 'easy');
+    expect(d.workAdjust).toBe(10);
+    for (let i = 0; i < 40; i++) d = applyRating(d, 'hard');
+    expect(d).toMatchObject({ level: 1, workAdjust: -15 });
+  });
+
+  it('describes what a rating will change', () => {
+    expect(ratingHint({ level: 2, workAdjust: 0 }, 'easy')).toBe('Once more to level up');
+    expect(ratingHint({ level: 2, workAdjust: 0, easyRun: 1 }, 'easy')).toBe('Level 3 next');
+    expect(ratingHint({ level: 2, workAdjust: 0 }, 'hard')).toBe('Level 1 next');
+    expect(ratingHint({ level: 3, workAdjust: 10 }, 'easy')).toBe('At the limit');
   });
 });
 
@@ -62,7 +81,7 @@ describe('tier label', () => {
     const goblet = exercises.find((e) => e.id === 'goblet-squat')!;
     const pushUp = exercises.find((e) => e.id === 'push-up-on-dumbbells')!;
     expect(suggestedKg(goblet, { level: 2, units: 'kg' })).toBe(15);
-    expect(suggestedKg(goblet, { level: 1, units: 'kg' })).toBe(10);
+    expect(suggestedKg(goblet, { level: 1, units: 'kg' })).toBe(12.5);
     expect(suggestedKg(goblet, { level: 2, units: 'kg', dumbbellsKg: [12, 8, 4] })).toBe(12);
     expect(suggestedKg(goblet, { level: 2, units: 'kg', weightsKg: { 'goblet-squat': 22.5 } })).toBe(22.5);
     expect(weightLabel(pushUp, { level: 2, units: 'kg' })).toBe('Bodyweight');

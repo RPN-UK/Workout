@@ -11,6 +11,7 @@ const PATHS = {
   pause: 'M9 5v14 M15 5v14',
   skip: 'M6 5l9 7-9 7z M18 5v14',
   rewind: 'M18 5l-9 7 9 7z M6 5v14',
+  trash: 'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6',
   check: 'M5 13l4.500 4.500L19 7',
 } as const;
 

@@ -27,7 +27,7 @@ export function Calendar({ times }: { times: number[] }) {
       </div>
       <div className="grid grid-cols-7 gap-1 text-center">
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => (
-          <span key={i} className="text-slate-500">
+          <span key={i} className="text-slate-300">
             {d}
           </span>
         ))}

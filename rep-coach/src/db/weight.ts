@@ -1,6 +1,7 @@
 import { baseKg } from '../data/weights';
 import type { Exercise } from '../data/types';
 import type { Settings } from './db';
+import { EASE_SCALE } from './ease';
 import { fromKg, toKg } from './units';
 
 /** Common dumbbell sizes, so a suggestion is always one you can pick up. */
@@ -12,7 +13,7 @@ const SIZES = {
 const nearest = (list: number[], to: number) =>
   list.reduce((best, x) => (Math.abs(x - to) < Math.abs(best - to) ? x : best));
 
-type Prefs = Pick<Settings, 'level' | 'units' | 'dumbbellsKg' | 'weightsKg'>;
+type Prefs = Pick<Settings, 'level' | 'units' | 'dumbbellsKg' | 'weightsKg' | 'weightScale' | 'easeBack'>;
 
 /** The sizes to choose between, in the units on screen: your own if entered. */
 export const sizesFor = (s: Prefs): number[] => {
@@ -24,7 +25,7 @@ export const sizesFor = (s: Prefs): number[] => {
 export function suggestedKg(move: Pick<Exercise, 'id' | 'tier'>, s: Prefs): number | undefined {
   const base = baseKg(move, s.level);
   if (base === undefined) return undefined;
-  return s.weightsKg?.[move.id] ?? toKg(nearest(sizesFor(s), fromKg(base, s.units)), s.units);
+  return s.weightsKg?.[move.id] ?? toKg(nearest(sizesFor(s), fromKg(base * (s.weightScale ?? 1) * (s.easeBack ? EASE_SCALE : 1), s.units)), s.units);
 }
 
 /** The next size up or down, in kg. */

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { PHOTOS, photoUrl } from '../data/photos';
 import type { Exercise } from '../data/types';
 import { Figure } from './Figure';
@@ -6,8 +7,17 @@ import { motionFor } from './motionFor';
 
 /** Still pictures of each position, so you can set your stance before you start. */
 export function FormGuide({ move }: { move: Exercise }) {
-  if (PHOTOS.has(move.id)) {
+  const [photos, setPhotos] = useState(false);
+  const hasPhotos = PHOTOS.has(move.id);
+  const toggle = hasPhotos && (
+    <button type="button" className="min-h-11 self-center rounded-xl px-4 text-base font-semibold text-lime-300 underline" onClick={() => setPhotos(!photos)}>
+      {photos ? 'Show drawings' : 'Show photos'}
+    </button>
+  );
+  if (hasPhotos && photos) {
     return (
+      <div className="flex flex-col gap-1">
+        {toggle}
       <ol className="flex flex-col gap-2">
         {([0, 1] as const).map((i) => (
           <li key={i} className="flex flex-col items-center gap-1">
@@ -16,6 +26,7 @@ export function FormGuide({ move }: { move: Exercise }) {
           </li>
         ))}
       </ol>
+      </div>
     );
   }
   const motion = motionFor(move);
@@ -25,6 +36,8 @@ export function FormGuide({ move }: { move: Exercise }) {
   const wide = box.width > box.height * 1.3;
 
   return (
+    <div className="flex flex-col gap-1">
+      {toggle}
     <ol className={`grid gap-2 ${wide ? 'grid-cols-1' : count > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
       {motion.frames.map((_, i) => (
         <li key={i} className="flex flex-col items-center rounded-2xl bg-slate-950/70 p-2">
@@ -33,5 +46,6 @@ export function FormGuide({ move }: { move: Exercise }) {
         </li>
       ))}
     </ol>
+    </div>
   );
 }

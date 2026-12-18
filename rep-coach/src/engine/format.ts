@@ -26,6 +26,8 @@ export const SUPERSET_B_OFFSET = 5;
 export const FINISHER_WORK = 40;
 export const FINISHER_REST = 15;
 export const SIDE_SECONDS = 25;
+/** Time to change position between the two sides of a one-sided move. */
+export const SIDE_GAP_SECONDS = 4;
 
 export function defaultTiming(length: Length): Timing {
   return { work: FORMATS[length].work, rest: 15, blockRest: 25, rounds: 2 };

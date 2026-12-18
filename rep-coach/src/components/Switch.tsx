@@ -5,7 +5,7 @@ export function Switch({ label, checked, onChange }: { label: string; checked: b
       <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span
         aria-hidden
-        className="h-8 w-14 shrink-0 rounded-full bg-slate-700 p-1 outline-lime-300 transition-colors peer-checked:bg-lime-500 peer-focus-visible:outline-2 after:block after:size-6 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-6"
+        className="h-8 w-14 shrink-0 rounded-full bg-slate-500 p-1 outline-lime-300 transition-colors peer-checked:bg-lime-500 peer-focus-visible:outline-2 after:block after:size-6 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-6"
       />
     </label>
   );

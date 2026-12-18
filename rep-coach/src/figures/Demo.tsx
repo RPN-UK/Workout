@@ -1,9 +1,7 @@
-import { PHOTOS } from '../data/photos';
 import type { Exercise } from '../data/types';
 import { Figure } from './Figure';
-import { PhotoDemo } from './PhotoDemo';
 
-/** The moving demonstration: photos where we have them, otherwise the drawing. */
+/** The moving demonstration. Always the drawing, so every move looks the same; photos are in the form guide. */
 export function Demo(props: { move: Exercise; paused?: boolean; className?: string }) {
-  return PHOTOS.has(props.move.id) ? <PhotoDemo {...props} /> : <Figure {...props} />;
+  return <Figure {...props} />;
 }

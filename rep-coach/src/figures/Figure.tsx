@@ -1,3 +1,4 @@
+import { useCalm } from '../calm';
 import { useMemo } from 'react';
 import type { Exercise } from '../data/types';
 import { Body } from './Body';
@@ -19,7 +20,8 @@ export function Figure({ move, frame, paused = false, className = '' }: Props) {
   const offset = useMemo(() => centreOffset(motion), [motion]);
   // Framed to the whole movement, so it fills the space without jumping about.
   const box = useMemo(() => frameBox(motion), [motion]);
-  const seconds = useSeconds(frame === undefined && !paused);
+  const calm = useCalm();
+  const seconds = useSeconds(frame === undefined && !paused && !calm);
   const pose: Pose = frame === undefined ? poseAt(motion, seconds) : motion.frames[frame];
   const first = place(motion.frames[0], motion, offset);
   const floor = FLOOR + 9;

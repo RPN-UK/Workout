@@ -53,6 +53,36 @@ function holdBackAdvanced(blocks: Exercise[][], coreCloses: boolean): void {
   }
 }
 
+const OPPOSITE: Partial<Record<string, string>> = { push: 'pull', pull: 'push' };
+const clash = (pair: Exercise[]) => pair.length === 2 && !!OPPOSITE[pair[0].pattern] && pair[0].pattern === pair[1].pattern;
+
+/**
+ * Supersets work best as push then pull (or the reverse), so one side rests while the other works.
+ * Swaps the second move of a pair that repeats a pattern with a move from another pair, when that fixes
+ * one pair and breaks none. Level 3 moves stay in the half they were in.
+ */
+export function pairAntagonists(blocks: Exercise[][]): void {
+  const half = Math.ceil(blocks.length / 2);
+  blocks.forEach((pair, a) => {
+    if (!clash(pair)) return;
+    const want = OPPOSITE[pair[0].pattern];
+    for (let b = 0; b < blocks.length; b++) {
+      if (b === a) continue;
+      for (let j = 0; j < blocks[b].length; j++) {
+        const other = blocks[b][j];
+        if (other.pattern !== want) continue;
+        if ((other.level === 3 || pair[1].level === 3) && b < half !== a < half) continue;
+        const trial = blocks[b].map((m, k) => (k === j ? pair[1] : m));
+        if (clash(trial) && !clash(blocks[b])) continue;
+        const was = blocks[b][j];
+        blocks[b][j] = pair[1];
+        pair[1] = was;
+        return;
+      }
+    }
+  });
+}
+
 export function arrange(picked: Picked, format: Format, blockCount: number): Exercise[][] {
   const size = format.movesPerBlock;
   const core = [...picked.core].sort(heavyFirst);
@@ -67,5 +97,6 @@ export function arrange(picked: Picked, format: Format, blockCount: number): Exe
     return moves;
   });
   holdBackAdvanced(blocks, !format.superset);
+  if (format.superset) pairAntagonists(blocks);
   return blocks;
 }

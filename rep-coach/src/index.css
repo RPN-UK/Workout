@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+/* Phones with little height: SE-sized screens and anything in landscape. */
+/* Common small phones (SE, mini): Home tightens up so it needs no scrolling. */
+@custom-variant compact (@media (max-height: 720px));
+@custom-variant short (@media (max-height: 640px));
+@custom-variant short-landscape (@media (orientation: landscape) and (max-height: 560px));
+
 :root {
   color-scheme: dark;
 }
@@ -11,8 +17,6 @@ body {
     radial-gradient(60rem 30rem at 50% -12rem, rgb(163 230 53 / 0.14), transparent 70%),
     radial-gradient(40rem 30rem at 110% 30%, rgb(56 189 248 / 0.08), transparent 70%);
   background-attachment: fixed;
-  /* Keep controls clear of the notch and home bar on a phone. */
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   /* No accidental pull-to-refresh or double-tap zoom mid-workout. */
   overscroll-behavior-y: none;
   touch-action: manipulation;
@@ -78,16 +82,85 @@ p {
   }
 }
 
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.flash {
+  animation: flash 0.9s ease-out forwards;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
 
+/* The Settings switch does the same as the phone's reduced-motion option. */
+[data-calm] .enter,
+[data-calm] .slide-up,
+[data-calm] .fade-in,
+[data-calm] .flash {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enter,
   .slide-up,
   .fade-in {
+    animation: none;
+  }
+
+}
+
+@keyframes close-ring {
+  from {
+    stroke-dashoffset: 327;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0.3;
+    opacity: 0;
+  }
+  60% {
+    scale: 1.12;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.close-ring {
+  stroke-dashoffset: 0;
+  animation: close-ring 0.9s cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+
+.pop {
+  animation: pop 0.5s 0.7s cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+
+[data-calm] .close-ring,
+[data-calm] .pop {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close-ring,
+  .pop {
     animation: none;
   }
 }

@@ -3,11 +3,18 @@ import { Icon } from '../components/Icon';
 import { Stats } from '../components/Stats';
 import { Button, Page, stagger } from '../components/ui';
 import { moveCount, summary, toBlocks, totalSeconds } from '../engine/summary';
+import type { Step } from '../engine/types';
 import { unlockAudio } from '../player/audio';
 import { useApp } from '../store/useApp';
 import { MoveList } from './MoveList';
 import { TimingSheet } from './TimingSheet';
 import { focusLabel } from './tiles';
+
+/** Edited timing can change the real length, so say so when it is clearly different. */
+function lengthLabel(length: number, steps: Step[]) {
+  const actual = Math.round(totalSeconds(steps) / 60);
+  return Math.abs(actual - length) >= 3 ? `${actual} min (not ${length})` : `${length} min`;
+}
 
 export function Workout() {
   const { workout, previous, go, start, shuffle, undoShuffle } = useApp();
@@ -18,7 +25,7 @@ export function Workout() {
 
   return (
     <Page
-      title={`${focusLabel(workout.tiles)} · ${workout.length} min`}
+      title={`${focusLabel(workout.tiles)} · ${lengthLabel(workout.length, steps)}`}
       onBack={() => go('home')}
       footer={
         <>

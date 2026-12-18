@@ -78,4 +78,11 @@ describe('cues', () => {
     expect(cuesFor(steps, at(second - 1, 1), at(second, 25))).toEqual(['switch_sides']);
     expect(cuesFor(steps, undefined, at(0, 10))).toEqual(['announce']);
   });
+
+  it('says halfway once in a long work step', () => {
+    const step = steps[firstWork];
+    const half = Math.floor(step.seconds / 2);
+    expect(cuesFor(steps, at(firstWork, half + 1), at(firstWork, half))).toEqual(['halfway']);
+    expect(cuesFor(steps, at(firstWork, half), at(firstWork, half))).toEqual([]);
+  });
 });

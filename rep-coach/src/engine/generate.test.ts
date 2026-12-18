@@ -111,10 +111,15 @@ describe('generate', () => {
           }
   });
 
-  it('splits one-sided moves into two 25s halves', () => {
+  it('splits one-sided moves into two sides with a 4s gap, 50s in all', () => {
     const sides = run('back', 45, 2, 3).concat(run('lower', 45, 2, 3)).filter((s) => s.side);
     expect(sides.length).toBeGreaterThan(0);
-    expect(sides.every((s) => s.seconds === 25)).toBe(true);
+    const work = sides.filter((s) => s.kind === 'work');
+    const gaps = sides.filter((s) => s.kind === 'switch');
+    expect(work.every((s) => s.seconds === 23)).toBe(true);
+    expect(gaps.length * 2).toBe(work.length);
+    expect(gaps.every((s) => s.seconds === 4)).toBe(true);
+    expect(work.length / 2 * 46 + gaps.length * 4).toBe(gaps.length * 50);
   });
 
   it('changes the block count, not the length, when timing is edited', () => {

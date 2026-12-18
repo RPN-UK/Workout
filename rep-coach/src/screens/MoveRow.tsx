@@ -26,9 +26,14 @@ export function MoveRow({ id, open, onToggle }: { id: string; open: boolean; onT
       </button>
       {open && (
         <div className="fade-in flex flex-col gap-2 p-2">
-          <p className="text-slate-400">
+          <p className="text-slate-300">
             {move.focus}
             {move.unilateral && ' · switch sides'}
+          </p>
+          <p className="rounded-2xl bg-slate-950/60 p-3">
+            <span className="label block">Why it is here</span>
+            {move.value}
+            {move.secondary.length > 0 && <span className="mt-1 block text-slate-300">Also works: {move.secondary.join(', ')}.</span>}
           </p>
           {!PHOTOS.has(move.id) && <Figure key={move.id} move={move} className="mx-auto h-56 w-full" />}
           <WeightStepper move={move} />

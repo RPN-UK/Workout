@@ -12,8 +12,8 @@ export function DumbbellFields({ value, units, onChange }: { value: Settings['du
   return (
     <div className="grid grid-cols-3 gap-2">
       {LABELS.map((label, i) => (
-        <label key={label} className="flex flex-col gap-1 text-slate-300">
-          {label} ({units})
+        <label key={label} className="flex flex-col justify-between gap-1 text-base text-slate-300">
+          {label}<span className="block text-sm text-slate-400">{units}</span>
           <input
             type="number"
             inputMode="decimal"

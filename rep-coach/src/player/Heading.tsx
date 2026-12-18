@@ -15,7 +15,7 @@ const TITLES: Record<Exclude<PlayStep['kind'], 'work'>, string> = {
 
 export function Heading({ step, move, left }: { step: PlayStep; move?: Exercise; left: number }) {
   if (step.kind !== 'work' || !move) {
-    return <h1 className="text-center text-4xl font-bold">{step.kind === 'work' ? '' : TITLES[step.kind]}</h1>;
+    return <h1 className="text-center text-4xl font-bold">{step.kind === 'work' ? '' : step.kind === 'switch' && step.side ? 'Switch sides' : TITLES[step.kind]}</h1>;
   }
   return (
     <div className="flex flex-col items-center gap-1 text-center">

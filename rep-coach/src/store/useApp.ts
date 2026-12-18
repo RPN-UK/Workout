@@ -1,5 +1,9 @@
 import { create } from 'zustand';
-import { DEFAULT_SETTINGS, addSession, loadAll, putSession, saveSettings, type SessionLog, type Settings } from '../db/db';
+import { buildBackup, backupFileName, newSessions, parseBackup } from '../db/backup';
+import { saveFile } from '../db/backupFile';
+import { DEFAULT_SETTINGS, addSession, addSessions, deleteSession, eraseAll, keepData, loadAll, putSession, saveSettings, type SessionLog, type Settings } from '../db/db';
+import { exercises } from '../data/exercises';
+import { suggestedKg } from '../db/weight';
 import { defaultTiming } from '../engine/format';
 import { generate } from '../engine/generate';
 import { adjustWork, applyRating, type Rating } from '../engine/level';
@@ -34,7 +38,7 @@ interface AppState {
   workout?: Workout;
   /** The workout before the last shuffle, for Undo. */
   previous?: Workout;
-  /** Set when a workout was in progress as the app closed. */
+  /** Set when a workout was in progress as the app closed. Home offers to resume or discard it. */
   resumeFrom?: Saved;
   startedAt: number;
   finished?: SessionLog;
@@ -51,9 +55,20 @@ interface AppState {
   resetTiming: () => void;
   swap: (from: string, to: string) => void;
   start: () => void;
+  resume: () => void;
+  discardSaved: () => void;
   finish: (done: Pick<SessionLog, 'completedSteps' | 'seconds' | 'moves' | 'exerciseIds'>) => Promise<void>;
   rate: (rating: Rating) => Promise<void>;
   update: (patch: Partial<Settings>) => void;
+  /** Saves a backup file. Returns a short message for the screen. */
+  saveBackup: () => Promise<string>;
+  /** Adds the sessions in a backup file and takes its settings. Returns a short message. */
+  restore: (text: string) => Promise<string>;
+  /** Removes one session from history. Returns it so the screen can offer Undo. */
+  removeSession: (startedAt: number) => Promise<SessionLog | undefined>;
+  undoRemove: (log: SessionLog) => Promise<void>;
+  /** Deletes every session and setting on this phone. */
+  erase: () => Promise<void>;
 }
 
 /** The timing to use for a length: saved default or PRD default, then the rating adjustment. */
@@ -61,15 +76,32 @@ export const timingFor = (length: Length, s: Settings): Timing =>
   adjustWork(s.timingByLength[length] ?? defaultTiming(length), s.workAdjust);
 
 function makeWorkout(tiles: Tile[], length: Length, seed: number, timing: Timing, s: Settings, recent: string[], swaps: [string, string][] = []): Workout {
-  let steps = generate(tiles, length, s.level, timing, seed, { lowImpact: s.lowImpact, bench: s.bench, recent });
+  let steps = generate(tiles, length, s.level, timing, seed, { lowImpact: s.lowImpact, bench: s.bench, seat: s.seat, avoid: s.avoid, recent });
   // Keep the user's swaps when only the timing changed.
+  const applied: [string, string][] = [];
   for (const [from, to] of swaps) {
+    // A swap only counts if the move it replaces is still in the workout.
+    if (!steps.some((x) => x.exerciseId === from)) continue;
     // If the replacement is now used elsewhere, pick another rather than bring the old move back.
     const taken = steps.some((x) => x.exerciseId === to);
     const next = taken ? swapOptions(steps, from, s.level, s)[0]?.id : to;
-    if (next) steps = swapMove(steps, from, next);
+    if (next) {
+      steps = swapMove(steps, from, next);
+      applied.push([from, next]);
+    }
   }
-  return { id: `${tiles.join('+')}-${length}-${seed}`, tiles, length, seed, timing, steps, recent, swaps };
+  return { id: `${tiles.join('+')}-${length}-${seed}`, tiles, length, seed, timing, steps, recent, swaps: applied };
+}
+
+/** The kg shown for each move at the end of a session, so "last time" and best weights can be found later. */
+function weightsUsed(ids: string[], s: Settings): Record<string, number> | undefined {
+  const out: Record<string, number> = {};
+  for (const id of ids) {
+    const move = exercises.find((e) => e.id === id);
+    const kg = move && suggestedKg(move, s);
+    if (kg) out[id] = kg;
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 const REMEMBERED = 6;
@@ -109,9 +141,39 @@ export const useApp = create<AppState>((set, get) => {
     startedAt: 0,
     update,
 
+    saveBackup: async () => {
+      const { settings, sessions } = get();
+      const now = Date.now();
+      try {
+        const result = await saveFile(backupFileName(now), JSON.stringify(buildBackup(settings, sessions, now), null, 1));
+        if (result === 'cancelled') return 'Backup cancelled.';
+        update({ lastBackupAt: now, backedUpSessions: sessions.length });
+        return 'Backup saved. Keep the file somewhere safe, such as your cloud drive.';
+      } catch {
+        return 'The backup could not be saved.';
+      }
+    },
+
+    restore: async (text) => {
+      const parsed = parseBackup(text);
+      if (!parsed.ok) return parsed.error;
+      const fresh = newSessions(get().sessions, parsed.sessions);
+      try {
+        await addSessions(fresh);
+        // The database gives each added session its own id, so read the lot back.
+        const loaded = await loadAll();
+        set({ sessions: loaded.sessions });
+      } catch {
+        return 'The backup could not be restored. Nothing was changed.';
+      }
+      update({ ...parsed.settings, onboarded: true });
+      const skipped = parsed.skipped ? ` ${parsed.skipped} damaged ${parsed.skipped === 1 ? "session was" : "sessions were"} skipped.` : '';
+      return `Restored ${fresh.length} sessions (${parsed.sessions.length - fresh.length} were already here). Settings were taken from the backup.${skipped}`;
+    },
+
     load: async () => {
       const saved = loadActive(Date.now());
-      const restore = saved ? { workout: saved.workout, startedAt: saved.startedAt, resumeFrom: saved, screen: 'player' as const } : {};
+      const restore = saved ? { resumeFrom: saved } : {};
       try {
         set({ ...(await loadAll()), ...restore, ready: true });
       } catch {
@@ -181,6 +243,16 @@ export const useApp = create<AppState>((set, get) => {
       set({ screen: 'player', startedAt: Date.now(), resumeFrom: undefined, previous: undefined });
     },
 
+    resume: () => {
+      const saved = get().resumeFrom;
+      if (saved) set({ workout: saved.workout, startedAt: saved.startedAt, screen: 'player', previous: undefined });
+    },
+
+    discardSaved: () => {
+      clearActive();
+      set({ resumeFrom: undefined });
+    },
+
     finish: async (done) => {
       const { workout: w, startedAt, sessions } = get();
       if (!w) return;
@@ -191,8 +263,11 @@ export const useApp = create<AppState>((set, get) => {
         length: w.length,
         startedAt,
         ...done,
+        weights: weightsUsed(done.exerciseIds ?? [], get().settings),
       };
-      set({ screen: 'done', finished: log, sessions: [...sessions, log] });
+      if (get().settings.easeBack) get().update({ easeBack: false });
+      set({ screen: 'done', finished: log, sessions: [...sessions, log], resumeFrom: undefined });
+      keepData();
       try {
         const id = await addSession(log);
         const saved = { ...log, id };
@@ -200,6 +275,34 @@ export const useApp = create<AppState>((set, get) => {
       } catch {
         set({ error: 'This session could not be saved.' });
       }
+    },
+
+    removeSession: async (startedAt) => {
+      const log = get().sessions.find((s) => s.startedAt === startedAt);
+      if (!log) return undefined;
+      set({ sessions: get().sessions.filter((s) => s.startedAt !== startedAt) });
+      if (log.id !== undefined) await deleteSession(log.id).catch(notSaved);
+      return log;
+    },
+
+    undoRemove: async (log) => {
+      const { id: _old, ...rest } = log;
+      try {
+        await addSession(rest);
+        set({ sessions: (await loadAll()).sessions });
+      } catch {
+        notSaved();
+      }
+    },
+
+    erase: async () => {
+      try {
+        await eraseAll();
+      } catch {
+        return notSaved();
+      }
+      clearActive();
+      set({ sessions: [], settings: { ...DEFAULT_SETTINGS, onboarded: false }, workout: undefined, previous: undefined, resumeFrom: undefined, finished: undefined, picked: [], screen: 'home', sheetOpen: false });
     },
 
     rate: async (rating) => {

@@ -16,7 +16,8 @@ export interface Clock {
   pausedAt?: number;
 }
 
-export const elapsed = (clock: Clock, now: number) => (clock.pausedAt ?? now) - clock.anchor;
+/** Never negative, so a phone clock set back cannot run the workout backwards. */
+export const elapsed = (clock: Clock, now: number) => Math.max(0, (clock.pausedAt ?? now) - clock.anchor);
 
 export const pause = (clock: Clock, now: number): Clock =>
   clock.pausedAt === undefined ? { ...clock, pausedAt: now } : clock;

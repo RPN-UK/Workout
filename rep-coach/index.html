@@ -4,15 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#020617" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Rep Coach" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="icon" href="%BASE_URL%icon-192.png" />
     <title>Rep Coach</title>
+    <style>html,body{background:#020617}</style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="display:grid;min-height:100dvh;place-items:center;margin:0;font:800 2.25rem system-ui,sans-serif;color:#fff">Rep<span style="color:#a3e635">&nbsp;Coach</span></p></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

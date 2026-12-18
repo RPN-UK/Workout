@@ -21,3 +21,27 @@ export const NEEDS_BENCH: ReadonlySet<string> = new Set([
   'spider-curl',
   'jm-press',
 ]);
+
+/** What you can sit, step or lie on: nothing, a sturdy chair or step, or a bench. */
+export type Seat = 'none' | 'chair' | 'bench';
+
+/** Of the moves above, the ones a sturdy chair or step does just as well as a bench. */
+export const CHAIR_OK: ReadonlySet<string> = new Set([
+  'chair-dip',
+  'step-up',
+  'bulgarian-split-squat',
+  'incline-push-up',
+  'decline-push-up',
+  'dumbbell-hip-thrust',
+  'seated-overhead-press',
+  'concentration-curl',
+]);
+
+/** The seat to use: the chosen one, else the old "I have a bench" switch. */
+export const seatFor = (o: { seat?: Seat; bench?: boolean }): Seat => o.seat ?? (o.bench === false ? 'none' : 'bench');
+
+/** True when a move needs more than the seat on offer. */
+export function needsMore(id: string, seat: Seat): boolean {
+  if (!NEEDS_BENCH.has(id) || seat === 'bench') return false;
+  return seat === 'none' || !CHAIR_OK.has(id);
+}

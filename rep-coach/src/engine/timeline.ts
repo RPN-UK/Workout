@@ -3,6 +3,7 @@ import {
   FINISHER_REST,
   FINISHER_WORK,
   FORMATS,
+  SIDE_GAP_SECONDS,
   SUPERSET_B_OFFSET,
   SUPERSET_SWITCH_SECONDS,
   WATER_SECONDS,
@@ -31,9 +32,12 @@ export function toTimeline(
     const base = { kind: 'work' as const, exerciseId: move.id, block, round, indexInBlock, finisher: isFinisher };
     if (!move.unilateral) return [{ ...base, seconds }];
     const each = sideSeconds(length, timing);
+    // A short gap to change position. It comes out of the sides, so the total is unchanged.
+    const half = each - SIDE_GAP_SECONDS / 2;
     return [
-      { ...base, seconds: each, side: 1 },
-      { ...base, seconds: each, side: 2 },
+      { ...base, seconds: half, side: 1 },
+      { ...base, kind: 'switch' as const, seconds: SIDE_GAP_SECONDS, side: 2 },
+      { ...base, seconds: half, side: 2 },
     ];
   };
 

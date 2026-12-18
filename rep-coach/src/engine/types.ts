@@ -1,3 +1,4 @@
+import type { Stress } from '../data/stresses';
 import type { Area, Level } from '../data/types';
 
 export type Tile = Area | 'upper';
@@ -35,6 +36,10 @@ export interface Options {
   lowImpact?: boolean;
   /** False leaves out moves that need a bench or chair. */
   bench?: boolean;
+  /** What there is to sit or lie on. Wins over `bench`. */
+  seat?: import('../data/equipment').Seat;
+  /** Joints or areas to leave out moves for. */
+  avoid?: Stress[];
   /** Moves done recently. They are only picked when nothing fresher fits. */
   recent?: string[];
 }

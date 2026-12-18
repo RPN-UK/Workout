@@ -1,7 +1,7 @@
-import { COOLDOWN, WARMUP, drillAt } from '../data/drills';
+import { cooldownFor, drillAt, warmupFor } from '../data/drills';
 
-export function DrillCard({ kind, seconds, left }: { kind: 'warmup' | 'cooldown'; seconds: number; left: number }) {
-  const drills = kind === 'warmup' ? WARMUP : COOLDOWN;
+export function DrillCard({ kind, tiles, seconds, left }: { kind: 'warmup' | 'cooldown'; tiles: string[]; seconds: number; left: number }) {
+  const drills = kind === 'warmup' ? warmupFor(tiles) : cooldownFor(tiles);
   const i = drillAt(drills.length, seconds, left);
   return (
     <section className="card flex flex-col gap-1 rounded-3xl p-4 text-center">
