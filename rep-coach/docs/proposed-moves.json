@@ -1,0 +1,905 @@
+[
+ {
+  "id": "incline-push-up",
+  "name": "Incline push-up (hands on chair)",
+  "area": "chest",
+  "focus": "Chest (lower)",
+  "secondary": [
+   "Triceps",
+   "core"
+  ],
+  "value": "Easier push-up that builds toward the floor",
+  "tier": "BW",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Hands on a chair that can't slide",
+   "Body in one straight line",
+   "Chest to edge, push away"
+  ],
+  "source": "https://www.healthline.com/health/incline-pushups",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "decline-push-up",
+  "name": "Decline push-up (feet on chair)",
+  "area": "chest",
+  "focus": "Chest (upper)",
+  "secondary": [
+   "Front delts",
+   "triceps"
+  ],
+  "value": "Harder bodyweight press for upper chest",
+  "tier": "BW",
+  "level": 3,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Feet on a stable chair",
+   "Brace so hips don't sag",
+   "Lower chest, press up"
+  ],
+  "source": "https://www.healthline.com/health/decline-push-up",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "fly-press-hybrid",
+  "name": "Fly-press hybrid",
+  "area": "chest",
+  "focus": "Chest",
+  "secondary": [
+   "Triceps",
+   "front delts"
+  ],
+  "value": "Fly stretch on the way down, press strength up",
+  "tier": "M",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Open wide like a fly",
+   "Bend elbows at the bottom",
+   "Press straight back up"
+  ],
+  "source": "https://www.boxrox.com/3-forgotten-dumbbell-exercises-for-stronger-and-more-muscular-pecs/",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "standing-svend-press",
+  "name": "Standing Svend press",
+  "area": "chest",
+  "focus": "Chest (inner)",
+  "secondary": [
+   "Front delts",
+   "triceps"
+  ],
+  "value": "Joint-friendly chest squeeze with one light weight",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Crush the weight between palms",
+   "Press out from your chest",
+   "Draw back, keep squeezing"
+  ],
+  "source": "https://barbend.com/svend-press/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "batwing-row",
+  "name": "Batwing row",
+  "area": "back",
+  "focus": "Back (mid)",
+  "secondary": [
+   "Rear delts",
+   "biceps"
+  ],
+  "value": "Long top pause hits the mid-back with no cheating",
+  "tier": "M",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Chest down on the bench",
+   "Drive elbows up and back",
+   "Hold the top for 2 seconds"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-back-exercises",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "rdl-row",
+  "name": "RDL row",
+  "area": "back",
+  "focus": "Back",
+  "secondary": [
+   "Hamstrings",
+   "glutes"
+  ],
+  "value": "Hip hinge and row in one; uses heavy weights",
+  "tier": "H",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Hinge with a flat back",
+   "Row to hips while folded",
+   "Lower, then drive hips through"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-back-exercises",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "rear-delt-row",
+  "name": "Rear-delt row",
+  "area": "back",
+  "focus": "Back (upper), rear delts",
+  "secondary": [
+   "Traps",
+   "biceps"
+  ],
+  "value": "Heavier rear-shoulder work than a reverse fly",
+  "tier": "M",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Hinge forward, neck long",
+   "Elbows wide, row to chest",
+   "Lower without swinging"
+  ],
+  "source": "https://www.boxrox.com/the-best-30-dumbbell-exercises-for-building-muscle/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "bird-dog-row",
+  "name": "Bird-dog row",
+  "area": "back",
+  "focus": "Back (lats)",
+  "secondary": [
+   "Core",
+   "glutes"
+  ],
+  "value": "Rowing while balancing trains anti-rotation",
+  "tier": "L",
+  "level": 3,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Knee and hand on the bench",
+   "Reach the free leg straight back",
+   "Row with hips square"
+  ],
+  "source": "https://experiencelife.lifetime.life/article/how-to-do-the-bird-dog-row/",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "dumbbell-high-pull",
+  "name": "Dumbbell high pull",
+  "area": "back",
+  "focus": "Traps",
+  "secondary": [
+   "Rear delts",
+   "hips"
+  ],
+  "value": "Fast pull that builds upper back and power",
+  "tier": "M",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Drive up from a small dip",
+   "Hands lead, elbows trail",
+   "Stop at upper chest"
+  ],
+  "source": "https://learn.athleanx.com/articles/shoulders-for-men/best-dumbbell-exercises-for-shoulders",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "prone-floor-press",
+  "name": "Prone floor press",
+  "area": "back",
+  "focus": "Back (upper)",
+  "secondary": [
+   "Rear delts",
+   "rotator cuff"
+  ],
+  "value": "Face-down overhead reach that helps posture",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Lie face down, weights light",
+   "Lift them just off the floor",
+   "Reach overhead, pull back"
+  ],
+  "source": "https://learn.athleanx.com/articles/shoulders-for-men/best-dumbbell-exercises-for-shoulders",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "lying-external-rotation",
+  "name": "Lying external rotation",
+  "area": "shoulders",
+  "focus": "Shoulders (rotator cuff)",
+  "secondary": [
+   "Rear delts"
+  ],
+  "value": "Protects shoulders that press a lot",
+  "tier": "L",
+  "level": 1,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Side-lying, elbow pinned to ribs",
+   "Rotate forearm up, light weight",
+   "Lower slowly"
+  ],
+  "source": "https://www.strengthlog.com/?p=33358",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "monkey-row",
+  "name": "Monkey row",
+  "area": "shoulders",
+  "focus": "Shoulders (side)",
+  "secondary": [
+   "Traps",
+   "biceps"
+  ],
+  "value": "Kinder-on-shoulders swap for upright rows",
+  "tier": "M",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Weights at your sides",
+   "Pull up towards your armpits",
+   "Elbows out, lower with control"
+  ],
+  "source": "https://www.strengthlog.com/?p=33358",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-press-out",
+  "name": "Dumbbell press-out",
+  "area": "shoulders",
+  "focus": "Shoulders (front)",
+  "secondary": [
+   "Chest",
+   "core"
+  ],
+  "value": "Arms-out burner for front delts",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Hold one weight at your chest",
+   "Press straight out in front",
+   "Draw in without leaning back"
+  ],
+  "source": "https://learn.athleanx.com/articles/shoulders-for-men/best-dumbbell-exercises-for-shoulders",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "figure-8-front-raise",
+  "name": "Figure-8",
+  "area": "shoulders",
+  "focus": "Shoulders",
+  "secondary": [
+   "Core",
+   "forearms"
+  ],
+  "value": "Constant shoulder tension in several directions",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "One weight, both hands",
+   "Trace a figure 8 in front",
+   "Ribs down, hips still"
+  ],
+  "source": "https://learn.athleanx.com/articles/shoulders-for-men/best-dumbbell-exercises-for-shoulders",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "standing-iyt-raise",
+  "name": "Standing I-Y-T raise",
+  "area": "shoulders",
+  "focus": "Shoulders",
+  "secondary": [
+   "Traps",
+   "upper back"
+  ],
+  "value": "Works front, side and upper shoulders in one set",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Raise in front, then lower",
+   "Raise in a Y, then lower",
+   "Raise out to a T, go light"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-arm-exercises",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "incline-curl",
+  "name": "Incline curl",
+  "area": "arms",
+  "focus": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "value": "Deep stretch on the biceps long head",
+  "tier": "M",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Lean back, arms hanging",
+   "Elbows stay behind you",
+   "Curl up, lower fully"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-arm-exercises",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "spider-curl",
+  "name": "Spider curl",
+  "area": "arms",
+  "focus": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "value": "Strict curl with no way to swing",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Chest on the incline bench",
+   "Let arms hang straight down",
+   "Curl and squeeze"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-arm-exercises",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "drag-curl",
+  "name": "Drag curl",
+  "area": "arms",
+  "focus": "Biceps",
+  "secondary": [
+   "Rear delts"
+  ],
+  "value": "Different curl path that keeps tension high",
+  "tier": "M",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Slide weights up your body",
+   "Pull elbows back as you curl",
+   "Lower the same way"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-arm-exercises",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "waiter-curl",
+  "name": "Waiter curl",
+  "area": "arms",
+  "focus": "Biceps",
+  "secondary": [
+   "Forearms"
+  ],
+  "value": "One-weight curl that squeezes the biceps peak",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Cup one end in both palms",
+   "Keep the weight level",
+   "Curl with elbows in"
+  ],
+  "source": "https://www.boxrox.com/the-best-30-dumbbell-exercises-for-building-muscle/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "jm-press",
+  "name": "JM press",
+  "area": "arms",
+  "focus": "Triceps",
+  "secondary": [
+   "Chest"
+  ],
+  "value": "Heavy triceps move between press and extension",
+  "tier": "H",
+  "level": 3,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "push",
+  "cues": [
+   "Start with arms straight",
+   "Bend elbows, weights to chest",
+   "Press back using triceps"
+  ],
+  "source": "https://www.boxrox.com/the-best-30-dumbbell-exercises-for-building-muscle/",
+  "needsBenchOrChair": "yes"
+ },
+ {
+  "id": "wrist-curl",
+  "name": "Wrist curl",
+  "area": "arms",
+  "focus": "Forearms",
+  "secondary": [
+   "Grip"
+  ],
+  "value": "Direct work for the inner forearm",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Forearms on thighs, palms up",
+   "Move only the wrists",
+   "Lower slowly"
+  ],
+  "source": "https://torokhtiy.com/blogs/guides/dumbbell-wrist-exercises",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "reverse-wrist-curl",
+  "name": "Reverse wrist curl",
+  "area": "arms",
+  "focus": "Forearms",
+  "secondary": [
+   "Grip"
+  ],
+  "value": "Balances grip work; helps elbows",
+  "tier": "L",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "pull",
+  "cues": [
+   "Forearms on thighs, palms down",
+   "Lift the backs of your hands",
+   "Lower slowly, go light"
+  ],
+  "source": "https://torokhtiy.com/blogs/guides/dumbbell-wrist-exercises",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-split-squat",
+  "name": "Dumbbell split squat",
+  "area": "lower",
+  "focus": "Lower body (quads)",
+  "secondary": [
+   "Glutes"
+  ],
+  "value": "Stable single-leg strength; step to Bulgarians",
+  "tier": "H",
+  "level": 1,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "lunge",
+  "cues": [
+   "Long stance, feet stay put",
+   "Drop back knee straight down",
+   "Push through front heel"
+  ],
+  "source": "https://2lazy4gym.com/2022/06/16/iron-series-30-min-full-body-workout-dumbbell-circuits-4/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "front-foot-elevated-reverse-lunge",
+  "name": "Deficit reverse lunge",
+  "area": "lower",
+  "focus": "Lower body (glutes)",
+  "secondary": [
+   "Quads"
+  ],
+  "value": "Extra depth and glute stretch from a low step",
+  "tier": "M",
+  "level": 2,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "lunge",
+  "cues": [
+   "Stand on a low, firm step",
+   "Step back and sink deep",
+   "Drive up through front foot"
+  ],
+  "source": "https://2lazy4gym.com/2022/07/08/iron-series-30-min-dumbbell-glute-workout-supersets-18/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "heel-elevated-goblet-squat",
+  "name": "Heel-elevated goblet squat",
+  "area": "lower",
+  "focus": "Lower body (quads)",
+  "secondary": [
+   "Core"
+  ],
+  "value": "Upright squat that loads quads harder",
+  "tier": "H",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "squat",
+  "cues": [
+   "Heels on a thin, firm wedge",
+   "Weight at chest, sit straight down",
+   "Knees forward, chest tall"
+  ],
+  "source": "https://2lazy4gym.com/2022/06/16/iron-series-30-min-full-body-workout-dumbbell-circuits-4/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "staggered-stance-rdl",
+  "name": "Staggered-stance RDL",
+  "area": "lower",
+  "focus": "Glutes, hamstrings",
+  "secondary": [
+   "Lower back"
+  ],
+  "value": "One-leg bias without the balance challenge",
+  "tier": "H",
+  "level": 2,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "hinge",
+  "cues": [
+   "Back toe down for balance",
+   "Push hips back over front leg",
+   "Stand tall, squeeze glute"
+  ],
+  "source": "https://mirafit.co.uk/dumbbell-leg-exercises/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-glute-bridge",
+  "name": "Dumbbell glute bridge",
+  "area": "lower",
+  "focus": "Glutes",
+  "secondary": [
+   "Hamstrings"
+  ],
+  "value": "Heavy glute work with no bench",
+  "tier": "H",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "hinge",
+  "cues": [
+   "Weight across your hips",
+   "Heels down, drive hips up",
+   "Squeeze, then lower slowly"
+  ],
+  "source": "https://sweat.com/blogs/fitness/leg-exercises-with-dumbbells",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-donkey-kick",
+  "name": "Dumbbell donkey kick",
+  "area": "lower",
+  "focus": "Glutes",
+  "secondary": [
+   "Core",
+   "hamstrings"
+  ],
+  "value": "Glute isolation on all fours",
+  "tier": "L",
+  "level": 1,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "hinge",
+  "cues": [
+   "Weight tucked behind one knee",
+   "Kick up, knee stays bent",
+   "Don't arch your back"
+  ],
+  "source": "https://www.setforset.com/blogs/news/dumbbell-glute-exercises",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "side-lying-leg-raise",
+  "name": "Side-lying weighted leg raise",
+  "area": "lower",
+  "focus": "Glutes (side)",
+  "secondary": [
+   "Core"
+  ],
+  "value": "Builds hip stability for lunges and running",
+  "tier": "L",
+  "level": 1,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "hinge",
+  "cues": [
+   "Rest weight on top thigh",
+   "Toe points slightly down",
+   "Lift high, lower fully"
+  ],
+  "source": "https://redefiningstrength.com/10-dumbbell-core-exercises-youre-not-doing/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-windmill",
+  "name": "Dumbbell windmill",
+  "area": "core",
+  "focus": "Core (obliques)",
+  "secondary": [
+   "Shoulders",
+   "hamstrings"
+  ],
+  "value": "Side strength plus overhead stability",
+  "tier": "L",
+  "level": 3,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "core",
+  "cues": [
+   "One arm locked overhead",
+   "Push hip out, slide hand down",
+   "Eyes on the weight"
+  ],
+  "source": "https://health.clevelandclinic.org/windmill-exercise",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "pullover-crunch",
+  "name": "Pullover crunch",
+  "area": "core",
+  "focus": "Core (abs)",
+  "secondary": [
+   "Lats"
+  ],
+  "value": "Long-lever crunch that challenges deep abs",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "core",
+  "cues": [
+   "Reach weight back, back flat",
+   "Crunch and pull it over",
+   "Past knees, then reverse"
+  ],
+  "source": "https://redefiningstrength.com/10-dumbbell-core-exercises-youre-not-doing/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "suitcase-crunch",
+  "name": "Suitcase crunch",
+  "area": "core",
+  "focus": "Core (abs)",
+  "secondary": [
+   "Hip flexors"
+  ],
+  "value": "Crunch with legs raised; easy on the neck",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "core",
+  "cues": [
+   "Legs up, knees at right angle",
+   "Curl ribs toward hips",
+   "Reach weight toward feet"
+  ],
+  "source": "https://www.healthline.com/health/exercise-fitness/16-dumbbell-exercises-for-abs",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "c-sit-ab-press",
+  "name": "Seated ab press",
+  "area": "core",
+  "focus": "Core (abs)",
+  "secondary": [
+   "Shoulders"
+  ],
+  "value": "Pressing forward counterbalances a deep lean",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "core",
+  "cues": [
+   "Sit, lean back, round spine",
+   "Press weight out in front",
+   "Pull in, stay leaning"
+  ],
+  "source": "https://redefiningstrength.com/10-dumbbell-core-exercises-youre-not-doing/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "glute-bridge-chop",
+  "name": "Glute-bridge chop",
+  "area": "core",
+  "focus": "Core (obliques)",
+  "secondary": [
+   "Glutes",
+   "shoulders"
+  ],
+  "value": "Rotation work while the hips stay locked",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "core",
+  "cues": [
+   "Hold a bridge, hips level",
+   "Reach over one shoulder",
+   "Chop down to opposite hip"
+  ],
+  "source": "https://redefiningstrength.com/10-dumbbell-core-exercises-youre-not-doing/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-hang-power-clean",
+  "name": "Hang power clean",
+  "area": "full_body",
+  "focus": "Full body",
+  "secondary": [
+   "Glutes",
+   "traps"
+  ],
+  "value": "Hip power without lifting from the floor",
+  "tier": "H",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "conditioning",
+  "cues": [
+   "Small dip, weights at thighs",
+   "Snap hips, shrug",
+   "Catch soft at shoulders"
+  ],
+  "source": "https://experiencelife.lifetime.life/article/the-low-impact-hiit-workout/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "dumbbell-cluster",
+  "name": "Dumbbell cluster",
+  "area": "full_body",
+  "focus": "Full body",
+  "secondary": [
+   "Legs",
+   "shoulders"
+  ],
+  "value": "Squat clean into thruster; very demanding",
+  "tier": "M",
+  "level": 3,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "conditioning",
+  "cues": [
+   "Clean into a deep squat",
+   "Drive straight up",
+   "Press without pausing"
+  ],
+  "source": "https://www.roguefitness.com/gb/theindex/movement-library/movement-demo-cluster",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "reverse-lunge-knee-drive",
+  "name": "Reverse lunge with knee drive",
+  "area": "full_body",
+  "focus": "Full body (legs)",
+  "secondary": [
+   "Glutes",
+   "core"
+  ],
+  "value": "Low-impact cardio and balance in one",
+  "tier": "M",
+  "level": 1,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "lunge",
+  "cues": [
+   "Step back into a lunge",
+   "Drive that knee up high",
+   "Swap sides, stay tall"
+  ],
+  "source": "https://experiencelife.lifetime.life/article/the-low-impact-hiit-workout/",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "reverse-lunge-with-twist",
+  "name": "Reverse lunge with twist",
+  "area": "full_body",
+  "focus": "Full body",
+  "secondary": [
+   "Core",
+   "legs"
+  ],
+  "value": "Legs and rotation together, no jumping",
+  "tier": "L",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "lunge",
+  "cues": [
+   "Hold one weight out in front",
+   "Lunge back, turn over front leg",
+   "Centre, stand, swap"
+  ],
+  "source": "https://www.healthline.com/health/exercise-fitness/16-dumbbell-exercises-for-abs",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "half-turkish-get-up",
+  "name": "Half Turkish get-up",
+  "area": "full_body",
+  "focus": "Full body",
+  "secondary": [
+   "Core",
+   "shoulders"
+  ],
+  "value": "Shoulder stability and core control from the floor",
+  "tier": "L",
+  "level": 2,
+  "unilateral": true,
+  "highImpact": false,
+  "pattern": "core",
+  "cues": [
+   "Lock one arm up, watch it",
+   "Roll to elbow, then hand",
+   "Reverse slowly"
+  ],
+  "source": "https://sweat.com/blogs/fitness/turkish-get-up",
+  "needsBenchOrChair": "no"
+ },
+ {
+  "id": "shoulder-to-shoulder-clean-over",
+  "name": "Power clean-over",
+  "area": "full_body",
+  "focus": "Full body",
+  "secondary": [
+   "Shoulders",
+   "obliques"
+  ],
+  "value": "Floor to one shoulder, then over to the other",
+  "tier": "M",
+  "level": 2,
+  "unilateral": false,
+  "highImpact": false,
+  "pattern": "conditioning",
+  "cues": [
+   "Clean one weight to a shoulder",
+   "Press up and over your head",
+   "Lower to the other shoulder"
+  ],
+  "source": "https://learn.athleanx.com/articles/shoulders-for-men/best-dumbbell-exercises-for-shoulders",
+  "needsBenchOrChair": "no"
+ }
+]

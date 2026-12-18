@@ -1,0 +1,42 @@
+/// <reference types="vite/client" />
+
+/** Moves with a start and finish photo in public/photos. The rest are drawn. */
+export const PHOTOS = new Set([
+  'alternating-dumbbell-press',
+  'arnold-press',
+  'bent-over-row-two-arms',
+  'bicep-curl',
+  'bulgarian-split-squat',
+  'calf-raise',
+  'close-grip-press',
+  'concentration-curl',
+  'cross-body-hammer-curl',
+  'cuban-press',
+  'dumbbell-fly',
+  'dumbbell-pullover',
+  'dumbbell-shrug',
+  'flat-dumbbell-bench-press',
+  'floor-press',
+  'front-raise',
+  'hammer-curl',
+  'incline-dumbbell-press',
+  'lateral-raise',
+  'overhead-tricep-extension',
+  'reverse-curl',
+  'reverse-lunge',
+  'russian-twist',
+  'seated-overhead-press',
+  'side-bend',
+  'single-arm-overhead-extension',
+  'single-arm-overhead-press',
+  'single-arm-row',
+  'skull-crusher',
+  'standing-overhead-press',
+  'step-up',
+  'sumo-squat',
+  'tate-press',
+  'upright-row',
+  'zottman-curl',
+]);
+
+export const photoUrl = (id: string, position: 0 | 1) => `${import.meta.env.BASE_URL}photos/${id}-${position}.jpg`;

@@ -1,0 +1,23 @@
+/** Moves that need a bench, a sturdy chair or a step. Left out when "I have a bench" is off. */
+export const NEEDS_BENCH: ReadonlySet<string> = new Set([
+  'flat-dumbbell-bench-press',
+  'incline-dumbbell-press',
+  'dumbbell-fly',
+  'incline-fly',
+  'dumbbell-pullover',
+  'chest-supported-row',
+  'seated-overhead-press',
+  'concentration-curl',
+  'chair-dip',
+  'bulgarian-split-squat',
+  'step-up',
+  'dumbbell-hip-thrust',
+  'incline-push-up',
+  'decline-push-up',
+  'fly-press-hybrid',
+  'batwing-row',
+  'bird-dog-row',
+  'incline-curl',
+  'spider-curl',
+  'jm-press',
+]);
