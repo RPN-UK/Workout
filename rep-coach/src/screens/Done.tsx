@@ -62,7 +62,7 @@ export function Done() {
       <Stats
         items={[
           [Math.round(finished.seconds / 60), 'minutes'],
-          [finished.moves, 'moves'],
+          [finished.kcal ? `~${finished.kcal}` : finished.moves, finished.kcal ? 'kcal' : 'moves'],
           [`${thisWeek(sessions.map((s) => s.startedAt), now)} of ${settings.weeklyGoal ?? 3}`, 'this week'],
         ]}
       />

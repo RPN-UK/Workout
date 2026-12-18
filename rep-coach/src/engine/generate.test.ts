@@ -73,7 +73,7 @@ describe('generate', () => {
   it('keeps level 3 moves in the second half', () => {
     everyWorkout((steps, _t, _len, _l, label) => {
       const main = blocks(steps);
-      for (const m of main.slice(0, Math.ceil(main.length / 2)).flat()) expect(m.level, label).toBeLessThan(3);
+      for (const m of main.slice(0, Math.ceil(main.length / 2)).flat()) expect(m.level, label + " " + main.map((b) => b.map((x) => x.id + ":" + x.level).join(",")).join(" / ")).toBeLessThan(3);
     });
   });
 
@@ -86,7 +86,8 @@ describe('generate', () => {
       expect(main.every((b) => b.length === f.movesPerBlock)).toBe(true);
       expect(blocks(steps, true).flat()).toHaveLength(f.finisherMoves);
       expect(steps.filter((s) => s.kind === 'water')).toHaveLength(f.waterBreaks);
-      expect(steps[0]).toMatchObject({ kind: 'warmup', seconds: f.warmup });
+      // There is no warm-up step; the player's count-in is the only lead-in.
+      expect(steps.some((s) => s.kind === 'warmup')).toBe(false);
       expect(steps[steps.length - 1]).toMatchObject({ kind: 'cooldown', seconds: f.cooldown });
     }
   });

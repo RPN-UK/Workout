@@ -47,7 +47,7 @@ function choosePlan(mix: Mix, length: Length, timing: Timing, pool: Exercise[], 
   let best: Plan | undefined;
 
   for (let blocks = wanted; blocks >= 1; blocks--) {
-    const maxExtra = blocks < wanted && timing.rounds < 3 ? blocks : 0;
+    const maxExtra = timing.rounds < 3 ? blocks : 0;
     for (let extraRounds = 0; extraRounds <= maxExtra; extraRounds++) {
       const estimate = estimateSeconds(length, timing, blocks, extraRounds);
       const rounds = timing.rounds + extraRounds / blocks;

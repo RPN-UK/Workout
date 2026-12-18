@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { buildBackup, backupFileName, newSessions, parseBackup } from '../db/backup';
 import { saveFile } from '../db/backupFile';
 import { DEFAULT_SETTINGS, addSession, addSessions, deleteSession, eraseAll, keepData, loadAll, putSession, saveSettings, type SessionLog, type Settings } from '../db/db';
+import { kcalForSteps, roundKcal } from '../db/calories';
+import { totalSeconds } from '../engine/summary';
 import { exercises } from '../data/exercises';
 import { suggestedKg } from '../db/weight';
 import { defaultTiming } from '../engine/format';
@@ -264,6 +266,7 @@ export const useApp = create<AppState>((set, get) => {
         startedAt,
         ...done,
         weights: weightsUsed(done.exerciseIds ?? [], get().settings),
+        kcal: roundKcal(kcalForSteps(w.steps, get().settings.bodyKg) * Math.min(1, done.seconds / Math.max(1, totalSeconds(w.steps)))),
       };
       if (get().settings.easeBack) get().update({ easeBack: false });
       set({ screen: 'done', finished: log, sessions: [...sessions, log], resumeFrom: undefined });

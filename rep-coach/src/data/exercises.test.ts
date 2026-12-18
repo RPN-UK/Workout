@@ -3,13 +3,13 @@ import { exercises } from './exercises';
 import type { Area, Pattern } from './types';
 
 const AREA_COUNTS: Record<Area, number> = {
-  chest: 18,
-  back: 17,
+  chest: 19,
+  back: 19,
   shoulders: 17,
-  arms: 21,
-  lower: 21,
-  core: 20,
-  full_body: 23,
+  arms: 23,
+  lower: 26,
+  core: 23,
+  full_body: 24,
 };
 
 const PATTERNS: Pattern[] = [
@@ -19,10 +19,10 @@ const PATTERNS: Pattern[] = [
 const names = (list: typeof exercises) => list.map((e) => e.name).sort();
 
 describe('exercise library', () => {
-  it('has 137 moves with unique ids and names', () => {
-    expect(exercises).toHaveLength(137);
-    expect(new Set(exercises.map((e) => e.id)).size).toBe(137);
-    expect(new Set(exercises.map((e) => e.name)).size).toBe(137);
+  it('has 151 moves with unique ids and names', () => {
+    expect(exercises).toHaveLength(151);
+    expect(new Set(exercises.map((e) => e.id)).size).toBe(151);
+    expect(new Set(exercises.map((e) => e.name)).size).toBe(151);
   });
 
   it('matches the PRD move count for each area', () => {
@@ -54,6 +54,6 @@ describe('exercise library', () => {
   });
 
   it('marks one-side-at-a-time moves as unilateral', () => {
-    expect(exercises.filter((e) => e.unilateral)).toHaveLength(23);
+    expect(exercises.filter((e) => e.unilateral)).toHaveLength(26);
   });
 });

@@ -20,6 +20,7 @@ export const NEEDS_BENCH: ReadonlySet<string> = new Set([
   'incline-curl',
   'spider-curl',
   'jm-press',
+  'seated-calf-raise',
 ]);
 
 /** What you can sit, step or lie on: nothing, a sturdy chair or step, or a bench. */
@@ -35,6 +36,7 @@ export const CHAIR_OK: ReadonlySet<string> = new Set([
   'dumbbell-hip-thrust',
   'seated-overhead-press',
   'concentration-curl',
+  'seated-calf-raise',
 ]);
 
 /** The seat to use: the chosen one, else the old "I have a bench" switch. */

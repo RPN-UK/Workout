@@ -17,6 +17,8 @@ export interface SessionLog {
   rating?: Rating;
   /** Weight in kg used for each move that had one, as it was when the session ended. */
   weights?: Record<string, number>;
+  /** Rough calories for the session, worked out when it ended. */
+  kcal?: number;
 }
 
 import type { Stress } from '../data/stresses';
@@ -45,6 +47,8 @@ export interface Settings {
   calm?: boolean;
   /** Sessions a week that count as a good week. */
   weeklyGoal?: number;
+  /** Body weight in kg, for the calorie estimate. */
+  bodyKg?: number;
   /** Lighter weights for the next session only; cleared when it ends. */
   easeBack?: boolean;
   /** The last session when the easier-session offer was turned down, so it is not offered again. */

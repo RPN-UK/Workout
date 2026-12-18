@@ -15,7 +15,7 @@ export function Progress({ workout, step }: { workout: Step[]; step: PlayStep })
       : `${name} · Move ${step.indexInBlock + 1} of ${current.moves.length}${current.rounds > 1 ? ` · Round ${step.round} of ${current.rounds}` : ''}`
     : past
       ? 'Cool-down'
-      : 'Warm-up';
+      : step.kind === 'warmup' ? 'Warm-up' : 'Get ready';
 
   return (
     <div className="flex flex-col gap-2">

@@ -26,6 +26,8 @@ const BY_MOVE: Record<string, number> = {
   'dumbbell-press-out': 4, 'figure-8-front-raise': 3, 'standing-iyt-raise': 2, 'incline-curl': 6, 'spider-curl': 6,
   'drag-curl': 7, 'waiter-curl': 8, 'bird-dog-row': 8, 'dumbbell-windmill': 6,
   'pullover-crunch': 5, 'suitcase-crunch': 4, 'c-sit-ab-press': 4, 'glute-bridge-chop': 5, 'half-turkish-get-up': 6,
+  'diamond-press': 6, 'wide-curl': 7, 'single-arm-rear-delt-fly': 4, 'alternating-chest-fly': 6, 'seated-calf-raise': 14,
+  'side-to-side-squat': 12, 'suitcase-squat': 16, 'forward-lean-lunge': 10, 'rotational-row': 10, 'ground-to-overhead': 8, 'lateral-punch': 2,
   'reverse-lunge-knee-drive': 6, 'reverse-lunge-with-twist': 5, 'shoulder-to-shoulder-clean-over': 8,
 };
 
@@ -36,7 +38,7 @@ const ONE_DUMBBELL: ReadonlySet<string> = new Set([
   'sit-up-to-press', 'hollow-hold-with-dumbbell', 'dead-bug-with-dumbbell', 'superman-hold-with-dumbbell',
   'weighted-v-up', 'lying-leg-raise-dumbbell-overhead', 'plank-pull-through',
   'dumbbell-glute-bridge', 'waiter-curl', 'standing-svend-press', 'dumbbell-press-out', 'figure-8-front-raise',
-  'pullover-crunch', 'suitcase-crunch', 'c-sit-ab-press', 'glute-bridge-chop', 'half-turkish-get-up',
+  'pullover-crunch', 'suitcase-crunch', 'seated-calf-raise', 'diamond-press', 'ground-to-overhead', 'c-sit-ab-press', 'glute-bridge-chop', 'half-turkish-get-up',
   'shoulder-to-shoulder-clean-over', 'reverse-lunge-with-twist',
 ]);
 

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Stats } from '../components/Stats';
 import { Button, Page, stagger } from '../components/ui';
-import { moveCount, summary, toBlocks, totalSeconds } from '../engine/summary';
+import { kcalForSteps, roundKcal } from '../db/calories';
+import { moveCount, summary, totalSeconds } from '../engine/summary';
 import type { Step } from '../engine/types';
 import { unlockAudio } from '../player/audio';
 import { useApp } from '../store/useApp';
@@ -17,7 +18,7 @@ function lengthLabel(length: number, steps: Step[]) {
 }
 
 export function Workout() {
-  const { workout, previous, go, start, shuffle, undoShuffle } = useApp();
+  const { workout, previous, settings, go, start, shuffle, undoShuffle } = useApp();
   const [movesOpen, setMovesOpen] = useState(false);
   const [timingOpen, setTimingOpen] = useState(false);
   if (!workout) return null;
@@ -48,7 +49,7 @@ export function Workout() {
         items={[
           [Math.round(totalSeconds(steps) / 60), 'minutes'],
           [moveCount(steps), 'moves'],
-          [toBlocks(steps).length, 'blocks'],
+          [`~${roundKcal(kcalForSteps(steps, settings.bodyKg))}`, 'kcal'],
         ]}
       />
       <p className="text-center text-slate-300">{summary(steps, workout.length)}</p>

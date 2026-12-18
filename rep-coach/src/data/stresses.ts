@@ -18,6 +18,7 @@ const AVOID: Record<Stress, ReadonlySet<string>> = {
     'reverse-lunge-with-curl', 'goblet-side-step', 'squat-with-front-raise', 'dumbbell-split-squat', 'clean-and-press',
     'dumbbell-hang-power-clean', 'shoulder-to-shoulder-clean-over', 'single-arm-dumbbell-snatch', 'knee-push-up',
     'half-turkish-get-up', 'bird-dog', 'bird-dog-row', 'dumbbell-donkey-kick', 'push-press',
+    'side-to-side-squat', 'suitcase-squat', 'forward-lean-lunge', 'fire-hydrant', 'ground-to-overhead',
   ),
   back: set(
     'romanian-deadlift', 'single-leg-rdl', 'dumbbell-deadlift', 'staggered-stance-rdl', 'rdl-row', 'dumbbell-swing', 'skier-swing',
@@ -27,7 +28,8 @@ const AVOID: Record<Stress, ReadonlySet<string>> = {
     'superman-hold-with-dumbbell', 'weighted-v-up', 'sit-up-to-press', 'russian-twist', 'weighted-crunch', 'dumbbell-windmill',
     'side-bend', 'woodchopper', 'man-maker', 'devil-press', 'dumbbell-burpee', 'hollow-hold-with-dumbbell', 'c-sit-ab-press',
     'suitcase-crunch', 'pullover-crunch', 'lying-leg-raise-dumbbell-overhead', 'standing-overhead-press', 'push-press', 'z-press-seated-on-floor',
-    'thruster', 'half-turkish-get-up',
+    'thruster', 'half-turkish-get-up', 'rotational-row', 'single-arm-rear-delt-fly', 'forward-lean-lunge', 'ground-to-overhead',
+    'scissor-kicks', 'bicycle-crunch',
   ),
   shoulders: set(
     'seated-overhead-press', 'arnold-press', 'lateral-raise', 'front-raise', 'upright-row', 'standing-overhead-press', 'single-arm-overhead-press',
@@ -36,12 +38,12 @@ const AVOID: Record<Stress, ReadonlySet<string>> = {
     'sit-up-to-press', 'lying-leg-raise-dumbbell-overhead', 'dumbbell-high-pull', 'deadlift-to-upright-row', 'dumbbell-fly', 'floor-fly',
     'incline-fly', 'fly-press-hybrid', 'dumbbell-pullover', 'chair-dip', 'push-up-on-dumbbells', 'dumbbell-windmill', 'half-turkish-get-up',
     'figure-8-front-raise', 'standing-iyt-raise', 'prone-y-t-raise', 'march-and-press', 'squat-with-front-raise', 'lunge-curl-and-press',
-    'dumbbell-press-out', 'shoulder-to-shoulder-clean-over', 'renegade-row', 'decline-push-up',
+    'dumbbell-press-out', 'shoulder-to-shoulder-clean-over', 'renegade-row', 'decline-push-up', 'ground-to-overhead', 'alternating-chest-fly',
   ),
   wrists: set(
     'push-up-on-dumbbells', 'renegade-row', 'plank-pull-through', 'front-plank', 'side-plank', 'side-plank-with-row', 'bird-dog', 'bird-dog-row',
     'push-up', 'knee-push-up', 'incline-push-up', 'decline-push-up', 'chair-dip', 'dumbbell-burpee', 'devil-press', 'man-maker', 'wrist-curl',
-    'reverse-wrist-curl', 'reverse-curl', 'front-rack-squat', 'dumbbell-donkey-kick', 'zottman-curl',
+    'reverse-wrist-curl', 'reverse-curl', 'front-rack-squat', 'dumbbell-donkey-kick', 'zottman-curl', 'fire-hydrant',
   ),
 };
 

@@ -193,3 +193,17 @@ Owner decisions: drawings only with photos in an optional form guide (not done y
 - Every drawing was reviewed against the move names that share it. Fixed: knee push-up (knees down), incline push-up (hands on a chair), decline push-up (feet on a chair), bird-dog row (on hands and knees, one arm rows, other leg back), Monkey row (now the bent-over row). New motions: `kneePushUp`, `inclinePushUp`, `declinePushUp`, `quadRow`.
 - Known compromises left: spider curl and incline curl use the standing curl; Arnold press, march-and-press and standing overhead press share one press; Figure-8 uses the front raise; Zottman, drag and waiter curls share the plain curl. Each shows the right muscles and a believable arm path but not the exact grip or body position. The photo guide covers some of these.
 - To audit again: a temporary page that renders `Figure` for each motion with `frame=i` and the list of moves using it (`OVERRIDES`/`PATTERN_DEFAULT` in `figures/motionFor.ts`), served by the dev server, then deleted.
+
+## Warm-up removed (owner request after the first phone use)
+
+- Workouts no longer have a warm-up step: `FORMATS[*].warmup` is 0 and `toTimeline` skips the step when it is 0. The 10 s "Get ready" count-in (with Next up) is the only lead-in; it is labelled "Get ready", not "Warm up".
+- Lengths still fit because `choosePlan` may now add an extra round at the wanted block count (before, only when it had to use fewer blocks). Summaries can read "2-3 rounds".
+- The drill code (`data/drills.ts` warm-up lists, `DrillCard` warm-up, warmup tone) stays for workouts saved before this change; new ones never use it. Cool-down is unchanged.
+
+## Calories, wording and YouTube moves (owner request)
+
+- Rough calorie counter: `db/calories.ts` turns the steps into kcal from MET values (work 5.5, rest 2, finisher 7, ...) and body weight (`settings.bodyKg`, default 75 kg; Settings > Training). Shown as `~N kcal` in the preview, on Done and in History (`SessionLog.kcal`, scaled by the part finished). It is an estimate to the nearest 10, not a measurement. Unit-tested; backups validate `kcal` and `bodyKg`.
+- Risk and disclaimer wording removed (Welcome health card, Settings "not medical advice" line). The sore-spot switches stay as features.
+- Library is now 151 moves: 14 added after reading vidIQ video descriptions (Caroline Girvan, Kaleigh Cohen, ATHLEAN-X, WORKOUT, Bodybuilding.com lists). Names come from those lists; cues, levels and kg are judgement, not from the videos. New: diamond press, wide curl, single-arm rear-delt fly, alternating chest fly, seated calf raise (needs a chair), side-to-side squat, fire hydrant, scissor kicks, bicycle crunch, suitcase squat, forward-lean lunge, rotational row, ground to overhead (ballistic), lateral punch. They are in the weights, reps, figures (new motions `seatedCalf`, `hydrant`, `suitcaseSquat`; others reuse existing ones), sore-spot lists and equipment lists. Seven videos' transcripts were not bought; credits used about 30 of 150.
+- Generator fix: core moves picked as block closers are capped at half the blocks at level 3 (`pickMain`), so level 3 never lands in the first half (this showed up with the larger pool).
+- `engine/variety.test.ts`: 200 seeds give distinct workouts, the same seed repeats, no move is in more than 45% of workouts, over 130 moves are used across areas and every new move appears.

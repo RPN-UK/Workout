@@ -76,7 +76,8 @@ export function toTimeline(
   addWaterBreaks(chunks, f.waterBreaks);
 
   return [
-    { kind: 'warmup', seconds: f.warmup, block: 0, round: 0, indexInBlock: 0 },
+    // No warm-up step: the 10 s count-in before the first move is all there is.
+    ...(f.warmup > 0 ? [{ kind: 'warmup' as const, seconds: f.warmup, block: 0, round: 0, indexInBlock: 0 }] : []),
     ...chunks.flat(),
     { kind: 'cooldown', seconds: f.cooldown, block: chunks.length + 1, round: 0, indexInBlock: 0 },
   ];

@@ -41,16 +41,6 @@ export function Welcome() {
         </>
       }
     >
-      <section className="card flex flex-col gap-2 rounded-3xl p-4">
-        <h2 className="text-lg font-bold">Look after yourself</h2>
-        <p className="text-slate-300">
-          Check with a doctor first if you have a heart, joint, back or blood-pressure condition, are pregnant or have recently given birth, or are over 65 and new to exercise. Stop if you feel sharp pain, dizziness or chest tightness. This app is not medical advice.
-        </p>
-        <p className="text-slate-300">
-          Stop each set with two reps in hand. If a rep fails, lower the weights to your chest or thighs and sit up. Never drop them over your face.
-        </p>
-      </section>
-
       <h2 className="label">How experienced are you?</h2>
       <div className="flex flex-col gap-2">
         {EXPERIENCE.map(([, label, hint], i) => (

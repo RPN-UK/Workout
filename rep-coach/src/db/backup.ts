@@ -25,7 +25,7 @@ export const backupFileName = (now: number) => `rep-coach-backup-${new Date(now)
 
 function cleanSession(x: unknown): SessionLog | undefined {
   if (!isObject(x)) return undefined;
-  const { workoutId, tile, tiles, exerciseIds, length, startedAt, seconds, moves, completedSteps, rating, weights } = x;
+  const { workoutId, tile, tiles, exerciseIds, length, startedAt, seconds, moves, completedSteps, rating, weights, kcal } = x;
   if (typeof workoutId !== 'string' || typeof tile !== 'string' || !TILES.includes(tile)) return undefined;
   if (!num(length) || !LENGTHS.includes(length) || !num(startedAt) || !num(seconds) || !num(moves) || !num(completedSteps)) return undefined;
   if (startedAt <= 0 || seconds < 0 || moves < 0 || completedSteps < 0) return undefined;
@@ -36,6 +36,7 @@ function cleanSession(x: unknown): SessionLog | undefined {
     const kept = Object.entries(weights).filter(([, v]) => num(v) && v > 0 && v < 200);
     if (kept.length) log.weights = Object.fromEntries(kept) as Record<string, number>;
   }
+  if (num(kcal) && kcal > 0 && kcal < 5000) log.kcal = kcal;
   if (rating === 'easy' || rating === 'right' || rating === 'hard') log.rating = rating;
   return log;
 }
@@ -54,6 +55,7 @@ export function cleanSettings(x: unknown): Settings {
   for (const key of ['beeps', 'voice', 'lowImpact', 'bench', 'onboarded', 'calm', 'coachVoice', 'easeBack'] as const) if (typeof s[key] === 'boolean') out[key] = s[key];
   if (s.seat === 'none' || s.seat === 'chair' || s.seat === 'bench') out.seat = s.seat;
   if (num(s.easeDismissedFor)) out.easeDismissedFor = s.easeDismissedFor;
+  if (num(s.bodyKg) && s.bodyKg >= 30 && s.bodyKg <= 300) out.bodyKg = s.bodyKg;
   if (num(s.weeklyGoal)) out.weeklyGoal = Math.min(7, Math.max(1, Math.round(s.weeklyGoal)));
   if (num(s.weightScale)) out.weightScale = Math.min(2, Math.max(0.5, s.weightScale));
   if (isObject(s.weightsKg)) out.weightsKg = Object.fromEntries(Object.entries(s.weightsKg).filter(([, v]) => num(v) && v > 0 && v < 200)) as Record<string, number>;

@@ -16,12 +16,14 @@ const TONES = {
   switch: { wash: 'from-violet-400/20', ring: 'stroke-violet-400', word: 'Change moves' },
   water: { wash: 'from-cyan-400/20', ring: 'stroke-cyan-300', word: 'Water' },
   warm: { wash: 'from-amber-400/15', ring: 'stroke-amber-300', word: 'Warm up' },
+  ready: { wash: 'from-amber-400/15', ring: 'stroke-amber-300', word: 'Get ready' },
   cool: { wash: 'from-teal-400/15', ring: 'stroke-teal-300', word: 'Cool down' },
 } satisfies Record<string, Tone>;
 
 export function toneFor(kind: PlayStep['kind'], finisher: boolean): Tone {
   if (kind === 'work') return finisher ? TONES.finisher : TONES.work;
-  if (kind === 'warmup' || kind === 'ready') return TONES.warm;
+  if (kind === 'warmup') return TONES.warm;
+  if (kind === 'ready') return TONES.ready;
   if (kind === 'cooldown') return TONES.cool;
   if (kind === 'switch') return TONES.switch;
   if (kind === 'water') return TONES.water;

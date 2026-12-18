@@ -45,7 +45,11 @@ function holdBackAdvanced(blocks: Exercise[][], coreCloses: boolean): void {
           .map((e, j) => ({ b, j, e }))
           .filter((c) => c.e.level < 3 && (!coreCloses || (c.j === c.b.length - 1) === closes)),
       );
-      const swap = candidates.find((c) => c.e.area === move.area) ?? candidates[0];
+      // A closing core move may also trade with any easier core move that is not closing, so the block still ends on core.
+      const spare = closes
+        ? late.flatMap((b) => b.map((e, j) => ({ b, j, e })).filter((c) => c.e.level < 3 && c.e.area === move.area))
+        : [];
+      const swap = candidates.find((c) => c.e.area === move.area) ?? candidates[0] ?? spare[0];
       if (!swap) return;
       block[i] = swap.e;
       swap.b[swap.j] = move;

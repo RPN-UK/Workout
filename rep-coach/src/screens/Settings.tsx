@@ -4,6 +4,8 @@ import { Section, Segments } from '../components/Section';
 import { Switch } from '../components/Switch';
 import { Button, Page } from '../components/ui';
 import type { Level } from '../engine/types';
+import { DEFAULT_BODY_KG } from '../db/calories';
+import { fromKg, toKg } from '../db/units';
 import { seatFor, type Seat } from '../data/equipment';
 import { useState } from 'react';
 import { testBeep, testVoice } from '../player/audio';
@@ -39,12 +41,28 @@ export function Settings() {
       <Section title="Training" hint="Moves that need a bench, chair or step are left out if you have none.">
         <Segments label="Level" options={LEVELS} value={settings.level} onChange={(level) => update({ level, workAdjust: 0, easyRun: 0 })} />
         <p className="text-slate-300">Sessions a week that make a good week</p>
+        <label className="flex items-center justify-between gap-3 text-slate-300">
+          Your weight, for the calorie estimate
+          <span className="flex items-center gap-2">
+            <input
+              type="number"
+              inputMode="decimal"
+              min="0"
+              aria-label={`Your weight in ${settings.units}`}
+              placeholder={String(fromKg(DEFAULT_BODY_KG, settings.units))}
+              className="min-h-12 w-24 rounded-xl bg-slate-800 px-3 text-xl text-white"
+              value={settings.bodyKg ? fromKg(settings.bodyKg, settings.units) : ''}
+              onChange={(e) => update({ bodyKg: Number(e.target.value) > 0 ? toKg(Number(e.target.value), settings.units) : undefined })}
+            />
+            {settings.units}
+          </span>
+        </label>
         <Segments label="Weekly goal" options={[[2, '2'], [3, '3'], [4, '4'], [5, '5']]} value={settings.weeklyGoal ?? 3} onChange={(weeklyGoal) => update({ weeklyGoal })} />
         <Switch label="Low-impact mode" checked={settings.lowImpact} onChange={(lowImpact) => update({ lowImpact })} />
         <p className="text-slate-300">What can you sit or lie on?</p>
         <Segments label="Bench or chair" options={SEATS} value={seatFor(settings)} onChange={(seat) => update({ seat, bench: seat !== 'none' })} />
       </Section>
-      <Section title="Looking after" hint="Switch on anything that is sore. Workouts leave out moves that load it, and Swap will not offer them. This is not medical advice: if something hurts, stop and see a professional.">
+      <Section title="Looking after" hint="Switch on anything that is sore. Workouts leave out moves that load it, and Swap will not offer them.">
         {STRESSES.map(([key, label, hint]) => (
           <div key={key}>
             <Switch label={label} checked={avoid.includes(key)} onChange={(on) => update({ avoid: on ? [...avoid, key] : avoid.filter((x) => x !== key) })} />

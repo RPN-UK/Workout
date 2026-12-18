@@ -74,7 +74,7 @@ export function History() {
               {focusLabel(s.tiles ?? [s.tile])} · {Math.round(s.seconds / 60)} min
             </p>
             <p className="text-slate-400">
-              {new Date(s.startedAt).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {s.moves} moves
+              {new Date(s.startedAt).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · {s.kcal ? `~${s.kcal} kcal` : `${s.moves} moves`}
               {s.rating && ` · ${RATING[s.rating]}`}
             </p>
             </div>

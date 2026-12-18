@@ -35,7 +35,8 @@ export function pickMain(
   // Flys are all much the same move, so only a few per session.
   let flysLeft = blocks > 4 ? 2 : 1;
 
-  const take = (matches: (e: Exercise) => boolean, count: number, needs: ((e: Exercise) => boolean)[] = []): Exercise[] => {
+  const take = (matches: (e: Exercise) => boolean, count: number, needs: ((e: Exercise) => boolean)[] = [], maxAdvanced = Infinity): Exercise[] => {
+    let advancedHere = maxAdvanced;
     const open = pool.filter((e) => !used.has(e.id) && matches(e));
     const first = needs.flatMap((need) => open.find((e) => need(e) && !e.unilateral && e.level < 3) ?? []);
     const free = [...new Set([...first, ...open])];
@@ -43,8 +44,9 @@ export function pickMain(
     const skipped: Exercise[] = [];
     const add = (e: Exercise) => {
       if (e.level === 3) {
-        if (advancedLeft === 0) return;
+        if (advancedLeft === 0 || advancedHere === 0) return;
         advancedLeft--;
+        advancedHere--;
       }
       out.push(e);
     };
@@ -70,7 +72,7 @@ export function pickMain(
   const { others: groups } = mix;
   const counts = split(groups, n - wantCore);
 
-  const core = take((e) => e.area === 'core', wantCore);
+  const core = take((e) => e.area === 'core', wantCore, [], Math.floor(blocks / 2)); // core closes each block, so no more than the second half's share can be level 3
   const others = groups.map((g, i) => take(g.matches, counts[i], g.needs));
 
   let missing = n - core.length - others.reduce((s, l) => s + l.length, 0);

@@ -9,6 +9,7 @@ export const BALLISTIC: ReadonlySet<string> = new Set([
   'shoulder-to-shoulder-clean-over',
   'deadlift-to-upright-row',
   'dumbbell-cluster',
+  'ground-to-overhead',
 ]);
 
 /** Loaded hip hinges. Two or more in the main work means no ballistic finisher. */

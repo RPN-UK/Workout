@@ -11,7 +11,7 @@ const TEMPO: Record<string, number> = {
   'dumbbell-high-pull': 2.5, 'figure-8-front-raise': 4, 'standing-iyt-raise': 5, 'dumbbell-windmill': 4,
   'glute-bridge-chop': 3.5, 'dumbbell-hang-power-clean': 3, 'dumbbell-cluster': 5, 'half-turkish-get-up': 12,
   'shoulder-to-shoulder-clean-over': 4, 'reverse-lunge-with-twist': 4, 'wrist-curl': 2, 'reverse-wrist-curl': 2,
-  'rdl-row': 4,
+  'rdl-row': 4, 'ground-to-overhead': 4, 'lateral-punch': 1.5, 'bicycle-crunch': 2, 'scissor-kicks': 1.5, 'fire-hydrant': 2.5, 'seated-calf-raise': 2,
 };
 
 /** Held or carried: there are no reps to count. */

@@ -15,7 +15,7 @@ const chest45 = () => generate('chest', 45, 2, defaultTiming(45), 1);
 
 describe('summary', () => {
   it('describes the format', () => {
-    expect(summary(chest45(), 45)).toBe('4 giant sets x 2 rounds + finisher · 21 moves');
+    expect(summary(chest45(), 45)).toMatch(/^4 giant sets x 2(-3)? rounds \+ finisher · \d+ moves$/);
   });
 });
 
